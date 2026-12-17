@@ -87,8 +87,8 @@ final class Repository
             }
             $s = $data['settings'];
             $this->run(
-                'INSERT INTO app_settings (id, revision, order_counter, staff_names, procedure_steps) VALUES (1,?,?,?,?) AS n
-                 ON DUPLICATE KEY UPDATE revision=n.revision, order_counter=n.order_counter, staff_names=n.staff_names, procedure_steps=n.procedure_steps',
+                'INSERT INTO app_settings (id, revision, order_counter, staff_names, procedure_steps) VALUES (1,?,?,?,?)
+                 ON DUPLICATE KEY UPDATE revision=VALUES(revision), order_counter=VALUES(order_counter), staff_names=VALUES(staff_names), procedure_steps=VALUES(procedure_steps)',
                 [$revision + 1, $data['counter'], self::json($s['names']), self::json($s['procedure'])]);
             foreach ($s['contacts'] as $c) {
                 $this->run('REPLACE INTO verifier_contacts (verifier, name, phone, note) VALUES (?,?,?,?)', [$c['verifier'], $c['name'], $c['phone'], $c['note']]);
@@ -105,9 +105,9 @@ final class Repository
     {
         $this->run(
             'INSERT INTO orders (id, position, code, customer_name, whatsapp, service, pairs, amount, method, note, payment_recorded_at, is_sample, created_at, updated_at)
-             VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?) AS n
-             ON DUPLICATE KEY UPDATE customer_name=n.customer_name, whatsapp=n.whatsapp, service=n.service, pairs=n.pairs, amount=n.amount,
-               method=n.method, note=n.note, payment_recorded_at=n.payment_recorded_at, updated_at=n.updated_at',
+             VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+             ON DUPLICATE KEY UPDATE customer_name=VALUES(customer_name), whatsapp=VALUES(whatsapp), service=VALUES(service), pairs=VALUES(pairs), amount=VALUES(amount),
+               method=VALUES(method), note=VALUES(note), payment_recorded_at=VALUES(payment_recorded_at), updated_at=VALUES(updated_at)',
             [$o['id'], $position, $o['code'], $o['customerName'], $o['whatsapp'], $o['service'], $o['pairs'], $o['amount'], $o['method'], $o['note'],
              isset($o['paymentRecordedAt']) ? self::sql($o['paymentRecordedAt']) : null, (int) ($o['sample'] ?? false), self::sql($o['createdAt']), self::sql($o['updatedAt'])]);
 
@@ -120,26 +120,26 @@ final class Repository
         foreach ($o['requests'] as $i => $r) {
             $this->run(
                 'INSERT INTO verification_requests (id, order_id, position, verifier, requested_at, requested_by, superseded, snapshot_code, snapshot_customer_name, snapshot_amount)
-                 VALUES (?,?,?,?,?,?,?,?,?,?) AS n ON DUPLICATE KEY UPDATE superseded = n.superseded',
+                 VALUES (?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE superseded = VALUES(superseded)',
                 [$r['id'], $o['id'], $i, $r['verifier'], self::sql($r['requestedAt']), $r['requestedBy'], (int) $r['superseded'],
                  $r['snapshot']['code'], $r['snapshot']['customerName'], $r['snapshot']['amount']]);
             if ($v = $r['result'] ?? null) {
                 $this->run(
-                    'INSERT INTO verification_results (request_id, outcome, by_role, by_name, submitted_at, note) VALUES (?,?,?,?,?,?) AS n
-                     ON DUPLICATE KEY UPDATE request_id = n.request_id',
+                    'INSERT INTO verification_results (request_id, outcome, by_role, by_name, submitted_at, note) VALUES (?,?,?,?,?,?)
+                     ON DUPLICATE KEY UPDATE request_id = VALUES(request_id)',
                     [$r['id'], $v['outcome'], $v['by'], $v['byName'], self::sql($v['at']), $v['note']]);
             }
         }
         foreach ($o['decisions'] as $i => $d) {
             $this->run(
-                'INSERT INTO decisions (id, order_id, position, type, reason, decided_by, decided_at, request_id) VALUES (?,?,?,?,?,?,?,?) AS n
-                 ON DUPLICATE KEY UPDATE id = n.id',
+                'INSERT INTO decisions (id, order_id, position, type, reason, decided_by, decided_at, request_id) VALUES (?,?,?,?,?,?,?,?)
+                 ON DUPLICATE KEY UPDATE id = VALUES(id)',
                 [$d['id'], $o['id'], $i, $d['type'], $d['reason'], $d['by'], self::sql($d['at']), $d['requestId'] ?? null]);
         }
         foreach ($o['history'] as $i => $h) {
             $this->run(
-                'INSERT INTO order_history (order_id, position, happened_at, actor, description) VALUES (?,?,?,?,?) AS n
-                 ON DUPLICATE KEY UPDATE position = n.position',
+                'INSERT INTO order_history (order_id, position, happened_at, actor, description) VALUES (?,?,?,?,?)
+                 ON DUPLICATE KEY UPDATE position = VALUES(position)',
                 [$o['id'], $i, self::sql($h['at']), $h['by'], $h['text']]);
         }
     }
