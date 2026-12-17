@@ -9,6 +9,27 @@ Semua perubahan pada repositori ini dicatat di sini. Format mengikuti [Keep a Ch
 
 ---
 
+## [0.3.0] — 2026-12-17
+
+Versi dengan PHP dan database kini dapat dibuka online. Angka di `EVALUASI.md` tetap mengacu pada v0.1.0.
+
+### Ditambahkan
+- **Website online** di https://fleffy-prd-only.vercel.app. Satu container (`Dockerfile`, `Caddyfile`) di Vercel menjalankan website dan API PHP.
+- **Database online** di TiDB Cloud dengan skema yang sama. Koneksinya terenkripsi dan sertifikat servernya diperiksa.
+
+### Diubah
+- Query penyimpanan memakai `VALUES()` agar berjalan di MySQL dan TiDB.
+
+### Hasil pengujian
+- 19 tes API lulus di MySQL lokal.
+- Uji browser di versi online: hasil Sesuai dari Owner → Teruskan tersimpan di database.
+- Server online menolak keputusan Teruskan tanpa hasil Sesuai dan menolak data dari revisi lama.
+
+### Batasan
+- Belum ada login, dan semua pengunjung memakai data yang sama. Hanya untuk data fiktif.
+- TiDB tidak menjalankan `CHECK` dari skema secara bawaan. Aturan yang sama tetap dicek oleh API PHP.
+- Demo GitHub Pages tetap tersedia dan tetap menyimpan data di browser.
+
 ## [0.2.0] — 2026-12-17
 
 Penambahan backend setelah eksperimen selesai. Angka di `EVALUASI.md` tetap mengacu pada v0.1.0.

@@ -1,5 +1,5 @@
 > **Eksperimen A — PRD Only** · Repositori ini berisi aplikasi yang dibangun AI coding agent **hanya** dari PRD di bawah.
-> Aplikasi: [`apps/web`](apps/web) · Demo: https://rusdany33.github.io/fleffy-prd-only/ · Riwayat perubahan: [CHANGELOG.md](CHANGELOG.md) · Perbandingan A vs B: [EVALUASI.md](EVALUASI.md)
+> Aplikasi: [`apps/web`](apps/web) · Website (PHP + database): https://fleffy-prd-only.vercel.app · Demo tanpa database: https://rusdany33.github.io/fleffy-prd-only/ · Riwayat perubahan: [CHANGELOG.md](CHANGELOG.md) · Perbandingan A vs B: [EVALUASI.md](EVALUASI.md)
 >
 > Menjalankan lokal: `cd apps/web && npm install && npm run dev` · Test: `npm test`
 >
@@ -11,7 +11,9 @@
 > 3. Di terminal lain: `cd apps/web && npm install && npm run dev:api`
 >
 > Koneksi bawaan: `root` tanpa password di port 3306. Ganti lewat `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`. Test API: `php apps/api/tests/run.php`.
-> API ini untuk demo lokal dan belum memiliki login. Demo di GitHub Pages menyimpan data di browser karena GitHub Pages tidak dapat menjalankan PHP.
+> API ini untuk demo dan belum memiliki login. Demo di GitHub Pages menyimpan data di browser karena GitHub Pages tidak dapat menjalankan PHP.
+>
+> **Versi online:** Vercel membangun [`Dockerfile`](Dockerfile), yaitu satu container berisi website dan API PHP. Databasenya TiDB Cloud (kompatibel dengan MySQL) dengan skema yang sama. Integrasi TiDB Cloud di Vercel mengisi variabel `TIDB_*`, jadi tidak ada kata sandi di repositori. Semua pengunjung memakai data yang sama, jadi isi dengan data fiktif saja. Publish ulang: `npx vercel deploy --prod`.
 
 # PRD — Fleffy: Pemeriksaan Pembayaran Transfer
 
