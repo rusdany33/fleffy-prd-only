@@ -9,6 +9,26 @@ Semua perubahan pada repositori ini dicatat di sini. Format mengikuti [Keep a Ch
 
 ---
 
+## [0.2.0] — 2026-12-17
+
+Penambahan backend setelah eksperimen selesai. Angka di `EVALUASI.md` tetap mengacu pada v0.1.0.
+
+### Ditambahkan
+- **Database MySQL** di `database/schema.sql`: delapan tabel untuk pesanan, bukti transfer, permintaan, hasil, keputusan, riwayat, kontak pemeriksa, dan pengaturan.
+- **API PHP** di `apps/api` (PDO, tanpa framework). Aturan bisnis 1–8, perubahan nominal (aturan 9), dan larangan mengubah riwayat (NFR-04) dicek ulang di server.
+- **Mode API** pada aplikasi web: `npm run dev:api` menyimpan data ke MySQL. Jika data diubah dari perangkat lain, penyimpanan ditolak dan data terbaru dimuat.
+- **19 tes API** di `apps/api/tests/run.php` dengan database sementara.
+
+### Tidak berubah
+- Tampilan, alur, dan demo GitHub Pages. Demo tetap menyimpan data di `localStorage` karena GitHub Pages tidak dapat menjalankan PHP.
+
+### Hasil pengujian
+- 19 unit test aplikasi dan 19 tes API lulus.
+- Uji browser dengan MySQL: minta pemeriksaan → hasil Sesuai → Teruskan tersimpan, dan perubahan dari perangkat lain terdeteksi.
+
+### Batasan
+- API belum memiliki login. Peran masih dipilih di aplikasi (asumsi PRD), jadi API hanya untuk demo lokal.
+
 ## [0.1.1] — 2026-11-23
 
 ### Dokumentasi

@@ -2,6 +2,16 @@
 > Aplikasi: [`apps/web`](apps/web) · Demo: https://rusdany33.github.io/fleffy-prd-only/ · Riwayat perubahan: [CHANGELOG.md](CHANGELOG.md) · Perbandingan A vs B: [EVALUASI.md](EVALUASI.md)
 >
 > Menjalankan lokal: `cd apps/web && npm install && npm run dev` · Test: `npm test`
+>
+> **Project file:** website [`apps/web`](apps/web) (React + TypeScript) · backend PHP [`apps/api`](apps/api) · database MySQL [`database/schema.sql`](database/schema.sql)
+>
+> **Menjalankan dengan PHP dan MySQL** (Laragon/XAMPP, PHP 8.1+, MySQL 8.0.19+), dari folder utama repositori:
+> 1. Impor `database/schema.sql` lewat phpMyAdmin/HeidiSQL, atau `mysql -u root < database/schema.sql`
+> 2. Jalankan API: `php -S 127.0.0.1:8000 -t apps/api/public apps/api/public/index.php`
+> 3. Di terminal lain: `cd apps/web && npm install && npm run dev:api`
+>
+> Koneksi bawaan: `root` tanpa password di port 3306. Ganti lewat `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`. Test API: `php apps/api/tests/run.php`.
+> API ini untuk demo lokal dan belum memiliki login. Demo di GitHub Pages menyimpan data di browser karena GitHub Pages tidak dapat menjalankan PHP.
 
 # PRD — Fleffy: Pemeriksaan Pembayaran Transfer
 

@@ -1,10 +1,9 @@
 import { useStore } from '../store'
 import { isForwarded, requestState, summary } from '../logic'
-import { seedData } from '../seed'
 import { OrderRow } from './Orders'
 
 export function Home() {
-  const { data, setData, toast } = useStore()
+  const { data, reset: loadSample } = useStore()
   const s = summary(data.orders)
   const name = data.settings.names[data.settings.role]
   const attention = data.orders
@@ -14,8 +13,7 @@ export function Home() {
 
   const reset = () => {
     if (!confirm('Kembalikan semua data ke data contoh? Data yang sudah kamu masukkan akan hilang.')) return
-    setData({ ...seedData(), settings: { ...seedData().settings, role: data.settings.role } })
-    toast('ok', 'Data contoh dimuat ulang.')
+    loadSample()
   }
 
   return (

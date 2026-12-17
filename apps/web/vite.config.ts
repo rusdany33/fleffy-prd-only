@@ -5,4 +5,6 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   base: './',
   plugins: [react()],
+  // Hanya dipakai `npm run dev:api`: meneruskan /api ke server PHP lokal.
+  server: { proxy: { '/api': 'http://127.0.0.1:8000' } },
 })
