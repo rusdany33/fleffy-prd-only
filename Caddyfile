@@ -1,0 +1,15 @@
+{
+	frankenphp
+}
+
+:{$PORT:80} {
+	encode zstd gzip
+	handle /api/* {
+		root * /app/api/public
+		php_server
+	}
+	handle {
+		root * /app/web
+		file_server
+	}
+}
